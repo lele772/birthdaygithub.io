@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TX生辰贺词 - 古风雅韵</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'ZCOOL QingKe HuangYou', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(to bottom, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #ffde7d;
+            font-family: 'Ma Shan Zheng', cursive;
+            letter-spacing: 5px;
+        }
+        
+        .date {
+            font-size: 1.8rem;
+            color: #ff9a76;
+            margin-bottom: 10px;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            color: #ffde7d;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            margin: 20px 0;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        /* 中央祝福区域 */
+        .blessing {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .blessing-content {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .blessing-title {
+            font-size: 2rem;
+            color: #ffde7d;
+            margin-bottom: 20px;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        /* 花朵样式 */
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            z-index: 1;
+            opacity: 0.8;
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        /* 诗词样式 */
+        .poem {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #ffde7d;
+            white-space: nowrap;
+            z-index: 2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            font-family: 'Ma Shan Zheng', cursive;
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        /* 灯笼装饰 */
+        .lantern {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            top: 20px;
+            animation: swing 4s infinite ease-in-out;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.7);
+        }
+        
+        .lantern-left {
+            left: 10%;
+        }
+        
+        .lantern-right {
+            right: 10%;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .name { font-size: 2rem; }
+            .date { font-size: 1.5rem; }
+            .blessing-content { font-size: 1.2rem; }
+            .blessing-title { font-size: 1.8rem; }
+            .lantern { font-size: 2rem; }
+        }
+        
+        /* 月亮背景 */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffde7d 0%, rgba(255, 222, 125, 0.3) 70%);
+            box-shadow: 0 0 30px rgba(255, 222, 125, 0.5);
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255, 222, 125, 0.5); }
+            to { box-shadow: 0 0 40px rgba(255, 222, 125, 0.8); }
+        }
+        
+        /* 山脉剪影 */
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 V120 H1200 V0 C1000,80 800,120 600,80 C400,40 200,40 0,0 Z' fill='%23000' opacity='0.2'/%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="moon"></div>
+    <div class="mountains"></div>
+    
+    <div class="lantern lantern-left">🏮</div>
+    <div class="lantern lantern-right">🏮</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>生辰贺词</h1>
+            <div class="date">壬寅年柒月廿六</div>
+            <div class="name">贺 · TX</div>
+        </div>
+        
+        <div class="blessing">
+            <div class="blessing-title">福如东海 寿比南山</div>
+            <div class="blessing-content">
+                愿君生辰喜乐，岁岁常欢愉<br>
+                年年皆胜意，万事尽可期<br>
+                如月之恒，如日之升<br>
+                如南山之寿，不骞不崩
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>谨以此贺词，恭祝TX芳辰快乐</p>
+            <p>愿岁月静好，幸福长伴</p>
+        </div>
+    </div>
+
+    <script>
+        // 花朵类型
+        const flowers = ['🌸', '🌺', '🌼', '🌷', '💮', '🥀', '🌹', '🌻'];
+        // 诗词内容
+        const poems = [
+            "愿我如星君如月，夜夜流光相皎洁",
+            "年年岁岁花相似，岁岁年年人不同",
+            "人生得意须尽欢，莫使金樽空对月",
+            "春风得意马蹄疾，一日看尽长安花",
+            "海上生明月，天涯共此时",
+            "但愿人长久，千里共婵娟",
+            "桃花潭水深千尺，不及汪伦送我情",
+            "劝君更尽一杯酒，西出阳关无故人"
+        ];
+        
+        // 创建花朵
+        功能 createFlower() {
+Const花=文件.createElement('div')；
+花.className='花'；
+花.innerHTML=花[数学.地板(数学.随机()*花.长度)]；
+            
+Const大小=数学.随机()*25+15；
+花.风格.fontsize='${大小}px'；
+            
+常数startPosition=数学.随机()*100；
+花。风格.左='${startPosition}vw'；
+花。风格.顶端='-50px'；
+            
+常数动画持续时间=数学.随机()*10+5；
+花。风格.动画='秋季${animationDuration}的线性向前'；
+            
+文件.身体.appendChild(花)；
+            
+// 动画结束后移除元素
+setTimeout(()=>{
+花。移除()；
+}，animationDuration*1000)；
+        }
+        
+// 创建诗词
+函数createPoem(){
+Const poine=文件。createElement('div')；
+poem.className='poem'；
+poem.innerHTML=poems[Math.floor(Math.随机()*poins.length)]；
+            
+常数startPosition=Math.random()*50+25；
+佩恩。风格.左='${startPosition}vw'；
+peith.style.top='${Math.random()*50+10}vh'；
+            
+Const animationDuration=Math.random()*15+10；
+Const horizontalMove=Math.random()*30-15；
+            
+peign.style.animation='浮点${animationDuration}的线性向前'；
+佩恩。风格。transform='translateX(${horizontalMove}vw)'；
+            
+document.body.appendChild(诗)；
+            
+// 动画结束后移除元素
+setTimeout(()=>{
+Poine波恩。移除()；移除()；
+}，animationDuration*1000)；
+        }
+        
+//添加CSS动画
+ConstyleConstyle=文件.createElement('样式')；文件.createElement('样式')；
+style.innerHTML='
+@关键帧 落下{
+至{
+变换：translateY(100VH)旋转(360度)；
+不透明度：0；
+                }
+            }
+            
+@关键帧 漂浮{
+0% {
+改变：translateY(0)translateX(0)；
+不透明度：0；
+                }
+10% {
+不透明度：1；
+                }
+90% {
+不透明度：1；
+                }
+100% {
+改变：translateY(-20VH)translateX(var(--移动-X，0))；
+不透明度：0；
+                }
+            }
+``;
+文件。头。appendChild(样式)；文档。头。appendChild(样式)；
+        
+// 定期创建花朵和诗词// 定期创建花朵和诗词
+setInterval(createFlow，300)；setInterval(createFlow，300)；
+setInterval(createPoem，2000)；setInterval(createPoem，2000)；
+        
+// 初始创建一些花朵和诗词// 初始创建一些花朵和诗词
+为(设i=0；i<20；i++){为(让i=0；i<20；i++){
+setTimeout(createFlow，i*100)；setTimeout(createFlow，I*100)；
+setTimeout(createPoem，i*300)；setTimeout(createPoem，i*300)；
+        }
+        
+// 点击屏幕增加特效// 点击屏幕增加特效
+函数(e){文件.addEventListener('单击'，函数(e){
+// 创建心形效果// 创建心形效果
+为(设i=0；i<5；i++){为(让i=0；i<5；i++){
+setTimeout(()=>{setTimeout(()=>{
+Const心=文档。createElement('div')；常数心=document.createElement('div')；
+心。className='花'；心形。className='花'；
+心。innerHTML='❤️'；心脏。innerHTML='❤️'；
+心。风格。fontsize='28px'；心形。风格。fontsize='28px'；
+心.风格。 位置='绝对'；心形。 风格。 位置='绝对'；
+心。风格。左='${e.ClientX}px'；心脏。风格。左='${e.clientX}px'；
+心。风格。顶端='${e.clienty}px'心风格。顶端='${e.clientY}px'；
+心。风格。动画='fall${Math.random()*3+2}s线性向前'；心。风格。动画='fall${Math.random()*3+2}s线性向前'；
+文件。身体.appendChild(心脏)；
+                    
+setTimeout(()=>{setTimeout(()=>{
+心.移除()；
+}, 5000);}, 5000);
+，i*
+            }
+        });
+<
+<
+<
